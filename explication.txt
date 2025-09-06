@@ -1,0 +1,51 @@
+#1 The commandes for question 1: 
+
+For each pc related to the router we configure it with the appropriate address and gateway 
+For exemple
+Pc0 related to router1 (R3) his address is 192.168.3.1 and the gateway is 192.168.3.2
+We repeat for each pc 
+
+No we move to the routers 
+The network address between router1(R3) and router2(R2) is 12.0.0.0
+The network address between router1(R3) and router0(R1) is 13.0.0.0
+The network address between router0(R1) and router2(R2) is 11.0.0.0
+The complete commande are On the screenshots that I have have provide 
+
+#2 the commande for questions 2:
+
+In order to configure the rip protocol we need to specify all the directly connected networks 
+Here is an exemple for configuration of rip for the router 0(R1)
+Router(config)#router rip
+Router(config-router)#version 2
+Router(config-router)#network 13.0.0.0
+Router(config-router)#network 11.0.0.0
+Router(config-router)#network 192.168.1.0
+Router(config-router)#
+
+The same way for the other routers 
+To verify our config we have to do do the ping command between the pc
+I have provided some screenshot for this aswell
+
+#3 the commande for the question 3:
+
+In order to configure the highest priority for the traffic volip we do this:
+
+*First we define a class map for voip and which protocol in our case it is rip
+
+Router(config)# class-map match-any VOIP_TRAFFIC 
+Router(config-cmap)# match protocol rip
+Router(config-cmap)# exit
+
+*After that we create a policy map and assign the highest priority to voip class
+
+Router(config)# policy-map PRIORITIZE_VOIP
+Router(config-pmap)# class VOIP_TRAFFIC
+Router(config-pmap-c)# priority percent 40
+
+*Finally we apply this policy to appropriate interface in our case it is se1/1 of router2(R2)
+Router(config)# interface se1/1
+Router(config-if)# service-policy output PRIORITIZE_VOIP
+
+
+
+
