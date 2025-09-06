@@ -1,0 +1,64 @@
+
+1.1Packet Filtering based on Protocol:
+
+On a Cisco router, you can use an access control list (ACL) to filter traffic based on protocol:
+access-list 101 permit tcp any any eq 80
+access-list 101 permit tcp any any eq 443
+This will allow TCP traffic on ports 80 (HTTP) and 443 (HTTPS).
+
+
+1.2Classifying Traffic based on Protocol:
+
+On a Cisco router, you can use the "class-map" command to create a class map and match traffic based on protocol:
+class-map match-all web-traffic
+match protocol http
+match protocol https
+This will create a class map called "web-traffic" that matches HTTP and HTTPS traffic.
+
+2.URL-Based Classification:
+
+On a Cisco router, you can use the "class-map" command to create a class map and match traffic based on URL:
+class-map match-all Esi
+match protocol http host Esi.com
+match protocol https host Esi.com
+This will create a class map called "Esi" that matches traffic to the Esi website.
+
+3.To detect packets already marked with a specific DSCP value, you can use the following command:
+
+Detecting DSCP Markings:
+
+On a Cisco router, you can use the "match ip dscp" command within a class map:
+class-map match-all marked-dscp
+match ip dscp 46
+This will create a class map called "marked-dscp" that matches packets with a DSCP value of 46.
+
+
+
+4.QoS Policy for Web Traffic:
+
+On a Cisco router, you can use the "policy-map" command to create a policy map and allocate bandwidth to the web-traffic class:
+policy-map outbound-qos
+class web-traffic
+bandwidth percent 40
+
+Part 2
+Qst 5.A :
+Yes, it is possible to filter packets based on the DSCP field using access-lists.
+To filter packets with a DSCP value of "EF" (Expedited Forwarding), you can use the following command:
+access-list 101 permit ip any any dscp ef
+
+This access-list will allow packets with a DSCP value of "EF" (which is typically used for voice or real-time traffic) to pass through.
+
+5.B:
+Marking "telnet" packets with IP Precedence level 6 on router R1:
+
+On router R1, you can use the following configuration to mark "telnet" packets with an IP Precedence level of 6:
+class-map match-all telnet-traffic
+match protocol telnet
+
+policy-map set-telnet-precedence
+class telnet-traffic
+set ip precedence 6
+
+interface <interface-name>
+service-policy output set-telnet-precedence
